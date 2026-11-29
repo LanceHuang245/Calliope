@@ -12,10 +12,12 @@ use objc2::{
 };
 use objc2_core_foundation::{CGPoint, CGRect, CGSize};
 use objc2_foundation::{NSArray, NSString};
+use objc2_quartz_core::kCACornerCurveContinuous;
 use objc2_ui_kit::{
     NSDirectionalEdgeInsets, UIAction, UIButton, UIButtonConfiguration,
     UIButtonConfigurationCornerStyle, UIButtonType, UIColor, UIControlEvents, UIControlState,
-    UIImage, UIMenu, UIMenuElement, UIMenuElementState, UIView, UIVisualEffect, UIVisualEffectView,
+    UIImage, UIMenu, UIMenuElement, UIMenuElementState, UIView, UIViewAutoresizing, UIVisualEffect,
+    UIVisualEffectView,
 };
 
 use super::{GLASS_BUTTON, GLASS_INSET, GLASS_MENU, GLASS_STRIDE, GLASS_TOOLBAR};
@@ -39,11 +41,23 @@ pub(crate) fn register(components: &Components) {
                     effect.as_deref(),
                 );
                 glass.setUserInteractionEnabled(true);
-                glass
-                    .layer()
-                    .setCornerRadius(f64::from(GLASS_BUTTON / 2.0 + inset));
-                glass.setClipsToBounds(true);
+                // The container owns the capsule's shape: a menu's morph has
+                // UIKit redraw the glass, and a radius on the glass itself
+                // comes back square for a frame; a mask on the view UIKit
+                // leaves alone does not. The glass fills it.
+                let container = UIView::new(mtm);
+                let layer = container.layer();
+                layer.setCornerRadius(f64::from(GLASS_BUTTON / 2.0 + inset));
+                // SAFETY: a Core Animation constant (iOS 13+).
+                layer.setCornerCurve(unsafe { kCACornerCurveContinuous });
+                layer.setMasksToBounds(true);
+                glass.setFrame(container.bounds());
+                glass.setAutoresizingMask(
+                    UIViewAutoresizing::FlexibleWidth | UIViewAutoresizing::FlexibleHeight,
+                );
+                container.addSubview(&glass);
                 Box::new(GlassToolbar {
+                    container,
                     glass,
                     buttons: Vec::new(),
                     filter: None,
@@ -57,6 +71,8 @@ pub(crate) fn register(components: &Components) {
 }
 
 struct GlassToolbar {
+    /// The capsule: it carries the rounding, and the glass fills it.
+    container: Retained<UIView>,
     glass: Retained<UIVisualEffectView>,
     buttons: Vec<(u64, Retained<UIButton>)>,
     /// The button at the capsule's end, which opens the menu of the actions
@@ -70,7 +86,7 @@ struct GlassToolbar {
 
 impl NativeComponent for GlassToolbar {
     fn view(&self) -> &UIView {
-        &self.glass
+        &self.container
     }
 
     fn set_prop(&mut self, name: &str, value: Option<&JsonValue>) {
