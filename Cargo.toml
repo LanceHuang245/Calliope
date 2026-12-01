@@ -25,16 +25,16 @@ calliope-sync = { path = "crates/calliope-sync" }
 # this checkout.
 # `nsh-base`: `highlight` colors code blocks, `math` typesets formulas.
 # `svg`: the icons (`app/src/components/icons.rs`).
-nsh-core = { git = "https://github.com/longbridge/nsh", rev = "3956890baf53fd880c374350cfa23d3a5d096c01", features = ["svg"] }
-nsh-base = { git = "https://github.com/longbridge/nsh", rev = "3956890baf53fd880c374350cfa23d3a5d096c01", features = ["highlight", "math"] }
-nsh-engine = { git = "https://github.com/longbridge/nsh", rev = "3956890baf53fd880c374350cfa23d3a5d096c01", default-features = false }
-nsh-testing = { git = "https://github.com/longbridge/nsh", rev = "3956890baf53fd880c374350cfa23d3a5d096c01" }
-nsh-platform-ios = { git = "https://github.com/longbridge/nsh", rev = "3956890baf53fd880c374350cfa23d3a5d096c01", default-features = false }
+nsh-core = { git = "https://github.com/longbridge/nsh", rev = "b36c78397f009d65c96a3e9b24488216f77884f8", features = ["svg"] }
+nsh-base = { git = "https://github.com/longbridge/nsh", rev = "b36c78397f009d65c96a3e9b24488216f77884f8", features = ["highlight", "math"] }
+nsh-engine = { git = "https://github.com/longbridge/nsh", rev = "b36c78397f009d65c96a3e9b24488216f77884f8", default-features = false }
+nsh-testing = { git = "https://github.com/longbridge/nsh", rev = "b36c78397f009d65c96a3e9b24488216f77884f8" }
+nsh-platform-ios = { git = "https://github.com/longbridge/nsh", rev = "b36c78397f009d65c96a3e9b24488216f77884f8", default-features = false }
 # The desktop backends `cargo run` uses (`app/src/main.rs`). Without `js`, a
 # Rust app links no QuickJS.
-nsh-platform-linux = { git = "https://github.com/longbridge/nsh", rev = "3956890baf53fd880c374350cfa23d3a5d096c01", default-features = false }
-nsh-platform-macos = { git = "https://github.com/longbridge/nsh", rev = "3956890baf53fd880c374350cfa23d3a5d096c01", default-features = false }
-nsh-platform-windows = { git = "https://github.com/longbridge/nsh", rev = "3956890baf53fd880c374350cfa23d3a5d096c01", default-features = false }
+nsh-platform-linux = { git = "https://github.com/longbridge/nsh", rev = "b36c78397f009d65c96a3e9b24488216f77884f8", default-features = false }
+nsh-platform-macos = { git = "https://github.com/longbridge/nsh", rev = "b36c78397f009d65c96a3e9b24488216f77884f8", default-features = false }
+nsh-platform-windows = { git = "https://github.com/longbridge/nsh", rev = "b36c78397f009d65c96a3e9b24488216f77884f8", default-features = false }
 
 # Mermaid diagrams (`app/src/pages/mermaid.rs`): only the diagrams Calliope
 # shows, as SVG laid out with the system's fonts; no ELK layout (EPL-2.0).
@@ -92,4 +92,4 @@ url = "2"
 # same checkout, so the app and the nshm build on one `nsh-core`. `make update`
 # moves this `rev` with the rest. (`nsh`'s own workspace patches the same way.)
 [patch.crates-io]
-nsh-core = { git = "https://github.com/longbridge/nsh", rev = "3956890baf53fd880c374350cfa23d3a5d096c01" }
+nsh-core = { git = "https://github.com/longbridge/nsh", rev = "b36c78397f009d65c96a3e9b24488216f77884f8" }

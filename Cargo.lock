@@ -318,9 +318,9 @@ checksum = "5d2050892d4691cf110586070786712b504985a4d37ed64a9cd8a402718e1706"
 
 [[package]]
 name = "asyncband"
-version = "0.8.0"
+version = "0.8.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "5e53c31fb18f42e765610b2146531390e56966f601d8ffca530d292a34fe4218"
+checksum = "5f8bb6c71aaeab1228c642815ce997b9a9a6ae8fe37f774afcf22361acbd349e"
 
 [[package]]
 name = "atomic-waker"
@@ -497,9 +497,9 @@ dependencies = [
 
 [[package]]
 name = "brotli-decompressor"
-version = "6.4.0"
+version = "6.4.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "664148598c930650998ef56df301329ffe7b4cdb02d49b2a3fca3bcaf2185bcb"
+checksum = "50986a054f56ca3e15382f3c09abee2bf494c00311b238daae118a06bc1c15f1"
 dependencies = [
  "alloc-no-stdlib",
 ]
@@ -635,10 +635,10 @@ dependencies = [
  "log",
  "merman",
  "merman-export",
- "nsh-base 0.7.2 (git+https://github.com/longbridge/nsh?rev=3956890baf53fd880c374350cfa23d3a5d096c01)",
+ "nsh-base 0.7.2 (git+https://github.com/longbridge/nsh?rev=b36c78397f009d65c96a3e9b24488216f77884f8)",
  "nsh-core",
- "nsh-engine 0.7.2 (git+https://github.com/longbridge/nsh?rev=3956890baf53fd880c374350cfa23d3a5d096c01)",
- "nsh-platform-ios 0.7.2 (git+https://github.com/longbridge/nsh?rev=3956890baf53fd880c374350cfa23d3a5d096c01)",
+ "nsh-engine 0.7.2 (git+https://github.com/longbridge/nsh?rev=b36c78397f009d65c96a3e9b24488216f77884f8)",
+ "nsh-platform-ios 0.7.2 (git+https://github.com/longbridge/nsh?rev=b36c78397f009d65c96a3e9b24488216f77884f8)",
  "nsh-platform-linux",
  "nsh-platform-macos",
  "nsh-platform-windows",
@@ -688,7 +688,7 @@ dependencies = [
  "scrypt",
  "serde",
  "serde_json",
- "sha2 0.11.2",
+ "sha2 0.11.3",
  "thiserror 2.0.21",
  "tokio",
  "webpki-roots 1.0.12",
@@ -3207,7 +3207,7 @@ dependencies = [
  "merman-model",
  "merman-render",
  "rustybuzz",
- "sha2 0.11.2",
+ "sha2 0.11.3",
  "thiserror 2.0.21",
  "ttf-parser",
  "unicase",
@@ -3271,7 +3271,7 @@ dependencies = [
  "ryu-js",
  "serde",
  "serde_json",
- "sha2 0.11.2",
+ "sha2 0.11.3",
  "svgtypes",
  "thiserror 2.0.21",
  "unicode-segmentation",
@@ -3459,7 +3459,7 @@ dependencies = [
 [[package]]
 name = "nsh-base"
 version = "0.7.2"
-source = "git+https://github.com/longbridge/nsh?rev=3956890baf53fd880c374350cfa23d3a5d096c01#3956890baf53fd880c374350cfa23d3a5d096c01"
+source = "git+https://github.com/longbridge/nsh?rev=b36c78397f009d65c96a3e9b24488216f77884f8#b36c78397f009d65c96a3e9b24488216f77884f8"
 dependencies = [
  "chrono",
  "html5ever 0.27.0",
@@ -3477,8 +3477,8 @@ dependencies = [
  "rustc-hash 2.1.3",
  "serde",
  "serde_json",
+ "skrifa",
  "syntect",
- "ttf-parser",
  "two-face",
  "unicode-linebreak",
  "unicode-segmentation",
@@ -3490,7 +3490,7 @@ dependencies = [
 [[package]]
 name = "nsh-core"
 version = "0.7.2"
-source = "git+https://github.com/longbridge/nsh?rev=3956890baf53fd880c374350cfa23d3a5d096c01#3956890baf53fd880c374350cfa23d3a5d096c01"
+source = "git+https://github.com/longbridge/nsh?rev=b36c78397f009d65c96a3e9b24488216f77884f8#b36c78397f009d65c96a3e9b24488216f77884f8"
 dependencies = [
  "cap-std",
  "crc32fast",
@@ -3504,7 +3504,6 @@ dependencies = [
  "log",
  "naga",
  "nsh-macros",
- "nsh-updater 0.7.2 (git+https://github.com/longbridge/nsh?rev=3956890baf53fd880c374350cfa23d3a5d096c01)",
  "ordered-float",
  "percent-encoding",
  "resvg",
@@ -3516,11 +3515,11 @@ dependencies = [
  "serde_json",
  "sha2 0.10.9",
  "simplecss",
+ "skrifa",
  "slab",
  "taffy",
  "tokio",
  "tokio-tungstenite",
- "ttf-parser",
  "unicode-linebreak",
  "unicode-properties",
  "ureq",
@@ -3540,7 +3539,7 @@ dependencies = [
  "libc",
  "log",
  "nsh-core",
- "nsh-updater 0.7.2 (registry+https://github.com/rust-lang/crates.io-index)",
+ "nsh-updater",
  "objc2-io-surface",
  "rustc-hash 2.1.3",
  "serde_json",
@@ -3551,7 +3550,7 @@ dependencies = [
 [[package]]
 name = "nsh-engine"
 version = "0.7.2"
-source = "git+https://github.com/longbridge/nsh?rev=3956890baf53fd880c374350cfa23d3a5d096c01#3956890baf53fd880c374350cfa23d3a5d096c01"
+source = "git+https://github.com/longbridge/nsh?rev=b36c78397f009d65c96a3e9b24488216f77884f8#b36c78397f009d65c96a3e9b24488216f77884f8"
 dependencies = [
  "crossbeam-channel",
  "env_filter",
@@ -3569,13 +3568,13 @@ dependencies = [
 [[package]]
 name = "nsh-macros"
 version = "0.7.2"
-source = "git+https://github.com/longbridge/nsh?rev=3956890baf53fd880c374350cfa23d3a5d096c01#3956890baf53fd880c374350cfa23d3a5d096c01"
+source = "git+https://github.com/longbridge/nsh?rev=b36c78397f009d65c96a3e9b24488216f77884f8#b36c78397f009d65c96a3e9b24488216f77884f8"
 dependencies = [
  "imagesize 0.15.0",
  "proc-macro2",
  "quote",
+ "skrifa",
  "syn 2.0.119",
- "ttf-parser",
  "wuff",
 ]
 
@@ -3626,7 +3625,7 @@ dependencies = [
 [[package]]
 name = "nsh-platform-apple"
 version = "0.7.2"
-source = "git+https://github.com/longbridge/nsh?rev=3956890baf53fd880c374350cfa23d3a5d096c01#3956890baf53fd880c374350cfa23d3a5d096c01"
+source = "git+https://github.com/longbridge/nsh?rev=b36c78397f009d65c96a3e9b24488216f77884f8#b36c78397f009d65c96a3e9b24488216f77884f8"
 dependencies = [
  "block2",
  "cc",
@@ -3634,7 +3633,7 @@ dependencies = [
  "libc",
  "log",
  "nsh-core",
- "nsh-engine 0.7.2 (git+https://github.com/longbridge/nsh?rev=3956890baf53fd880c374350cfa23d3a5d096c01)",
+ "nsh-engine 0.7.2 (git+https://github.com/longbridge/nsh?rev=b36c78397f009d65c96a3e9b24488216f77884f8)",
  "objc2",
  "objc2-app-kit",
  "objc2-core-foundation",
@@ -3680,16 +3679,16 @@ dependencies = [
 [[package]]
 name = "nsh-platform-ios"
 version = "0.7.2"
-source = "git+https://github.com/longbridge/nsh?rev=3956890baf53fd880c374350cfa23d3a5d096c01#3956890baf53fd880c374350cfa23d3a5d096c01"
+source = "git+https://github.com/longbridge/nsh?rev=b36c78397f009d65c96a3e9b24488216f77884f8#b36c78397f009d65c96a3e9b24488216f77884f8"
 dependencies = [
  "block2",
  "dispatch2",
  "libc",
  "log",
- "nsh-base 0.7.2 (git+https://github.com/longbridge/nsh?rev=3956890baf53fd880c374350cfa23d3a5d096c01)",
+ "nsh-base 0.7.2 (git+https://github.com/longbridge/nsh?rev=b36c78397f009d65c96a3e9b24488216f77884f8)",
  "nsh-core",
- "nsh-engine 0.7.2 (git+https://github.com/longbridge/nsh?rev=3956890baf53fd880c374350cfa23d3a5d096c01)",
- "nsh-platform-apple 0.7.2 (git+https://github.com/longbridge/nsh?rev=3956890baf53fd880c374350cfa23d3a5d096c01)",
+ "nsh-engine 0.7.2 (git+https://github.com/longbridge/nsh?rev=b36c78397f009d65c96a3e9b24488216f77884f8)",
+ "nsh-platform-apple 0.7.2 (git+https://github.com/longbridge/nsh?rev=b36c78397f009d65c96a3e9b24488216f77884f8)",
  "objc2",
  "objc2-authentication-services",
  "objc2-core-foundation",
@@ -3708,36 +3707,36 @@ dependencies = [
 [[package]]
 name = "nsh-platform-linux"
 version = "0.7.2"
-source = "git+https://github.com/longbridge/nsh?rev=3956890baf53fd880c374350cfa23d3a5d096c01#3956890baf53fd880c374350cfa23d3a5d096c01"
+source = "git+https://github.com/longbridge/nsh?rev=b36c78397f009d65c96a3e9b24488216f77884f8#b36c78397f009d65c96a3e9b24488216f77884f8"
 dependencies = [
  "crossbeam-channel",
  "gtk4",
  "image",
  "log",
- "nsh-base 0.7.2 (git+https://github.com/longbridge/nsh?rev=3956890baf53fd880c374350cfa23d3a5d096c01)",
+ "nsh-base 0.7.2 (git+https://github.com/longbridge/nsh?rev=b36c78397f009d65c96a3e9b24488216f77884f8)",
  "nsh-core",
- "nsh-engine 0.7.2 (git+https://github.com/longbridge/nsh?rev=3956890baf53fd880c374350cfa23d3a5d096c01)",
+ "nsh-engine 0.7.2 (git+https://github.com/longbridge/nsh?rev=b36c78397f009d65c96a3e9b24488216f77884f8)",
  "pango",
  "pangocairo",
  "rustc-hash 2.1.3",
  "serde_json",
- "ttf-parser",
+ "skrifa",
 ]
 
 [[package]]
 name = "nsh-platform-macos"
 version = "0.7.2"
-source = "git+https://github.com/longbridge/nsh?rev=3956890baf53fd880c374350cfa23d3a5d096c01#3956890baf53fd880c374350cfa23d3a5d096c01"
+source = "git+https://github.com/longbridge/nsh?rev=b36c78397f009d65c96a3e9b24488216f77884f8#b36c78397f009d65c96a3e9b24488216f77884f8"
 dependencies = [
  "block2",
  "crossbeam-channel",
  "dispatch2",
  "libc",
  "log",
- "nsh-base 0.7.2 (git+https://github.com/longbridge/nsh?rev=3956890baf53fd880c374350cfa23d3a5d096c01)",
+ "nsh-base 0.7.2 (git+https://github.com/longbridge/nsh?rev=b36c78397f009d65c96a3e9b24488216f77884f8)",
  "nsh-core",
- "nsh-engine 0.7.2 (git+https://github.com/longbridge/nsh?rev=3956890baf53fd880c374350cfa23d3a5d096c01)",
- "nsh-platform-apple 0.7.2 (git+https://github.com/longbridge/nsh?rev=3956890baf53fd880c374350cfa23d3a5d096c01)",
+ "nsh-engine 0.7.2 (git+https://github.com/longbridge/nsh?rev=b36c78397f009d65c96a3e9b24488216f77884f8)",
+ "nsh-platform-apple 0.7.2 (git+https://github.com/longbridge/nsh?rev=b36c78397f009d65c96a3e9b24488216f77884f8)",
  "objc2",
  "objc2-app-kit",
  "objc2-core-foundation",
@@ -3756,17 +3755,17 @@ dependencies = [
 [[package]]
 name = "nsh-platform-windows"
 version = "0.7.2"
-source = "git+https://github.com/longbridge/nsh?rev=3956890baf53fd880c374350cfa23d3a5d096c01#3956890baf53fd880c374350cfa23d3a5d096c01"
+source = "git+https://github.com/longbridge/nsh?rev=b36c78397f009d65c96a3e9b24488216f77884f8#b36c78397f009d65c96a3e9b24488216f77884f8"
 dependencies = [
  "crossbeam-channel",
  "image",
  "log",
- "nsh-base 0.7.2 (git+https://github.com/longbridge/nsh?rev=3956890baf53fd880c374350cfa23d3a5d096c01)",
+ "nsh-base 0.7.2 (git+https://github.com/longbridge/nsh?rev=b36c78397f009d65c96a3e9b24488216f77884f8)",
  "nsh-core",
- "nsh-engine 0.7.2 (git+https://github.com/longbridge/nsh?rev=3956890baf53fd880c374350cfa23d3a5d096c01)",
+ "nsh-engine 0.7.2 (git+https://github.com/longbridge/nsh?rev=b36c78397f009d65c96a3e9b24488216f77884f8)",
  "rustc-hash 2.1.3",
  "serde_json",
- "ttf-parser",
+ "skrifa",
  "url",
  "windows",
  "windows-core",
@@ -3795,12 +3794,12 @@ dependencies = [
 [[package]]
 name = "nsh-testing"
 version = "0.7.2"
-source = "git+https://github.com/longbridge/nsh?rev=3956890baf53fd880c374350cfa23d3a5d096c01#3956890baf53fd880c374350cfa23d3a5d096c01"
+source = "git+https://github.com/longbridge/nsh?rev=b36c78397f009d65c96a3e9b24488216f77884f8#b36c78397f009d65c96a3e9b24488216f77884f8"
 dependencies = [
  "crossbeam-channel",
  "log",
  "nsh-core",
- "nsh-engine 0.7.2 (git+https://github.com/longbridge/nsh?rev=3956890baf53fd880c374350cfa23d3a5d096c01)",
+ "nsh-engine 0.7.2 (git+https://github.com/longbridge/nsh?rev=b36c78397f009d65c96a3e9b24488216f77884f8)",
  "regex",
  "ureq",
  "url",
@@ -3811,24 +3810,6 @@ name = "nsh-updater"
 version = "0.7.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "af4bb3dd4ac7e96671c363bcfe668a37c3ed38a315eadcea018f33586cc8e350"
-dependencies = [
- "base64 0.22.1",
- "ed25519-dalek",
- "flate2",
- "semver",
- "serde",
- "serde_json",
- "sha2 0.10.9",
- "tar",
- "thiserror 2.0.21",
- "zip",
- "zstd",
-]
-
-[[package]]
-name = "nsh-updater"
-version = "0.7.2"
-source = "git+https://github.com/longbridge/nsh?rev=3956890baf53fd880c374350cfa23d3a5d096c01#3956890baf53fd880c374350cfa23d3a5d096c01"
 dependencies = [
  "base64 0.22.1",
  "ed25519-dalek",
@@ -4982,7 +4963,7 @@ version = "3.4.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "163fc123fc7cf763a7c7f00f56825100e5dba5002c682eaa46f0bcd789d01bcd"
 dependencies = [
- "asyncband 0.8.0",
+ "asyncband 0.8.1",
  "bytes",
  "form_urlencoded",
  "futures",
@@ -5022,7 +5003,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "a1eb4e857da46e242365c17ad0bc8ed2899d7c04b38add449c21a309b8776786"
 dependencies = [
  "anyhow",
- "asyncband 0.8.0",
+ "asyncband 0.8.1",
  "base64 0.23.1",
  "bytes",
  "hex",
@@ -5032,7 +5013,7 @@ dependencies = [
  "log",
  "percent-encoding",
  "sha1 0.11.0",
- "sha2 0.11.2",
+ "sha2 0.11.3",
  "windows-sys 0.61.2",
 ]
 
@@ -5439,7 +5420,7 @@ dependencies = [
  "num",
  "once_cell",
  "serde",
- "sha2 0.11.2",
+ "sha2 0.11.3",
  "zbus",
 ]
 
@@ -5627,9 +5608,9 @@ dependencies = [
 
 [[package]]
 name = "sha2"
-version = "0.11.2"
+version = "0.11.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "5b0e5c7d67bc53f435386b2130fdc900488c5703770f6d8a4633060e34288a27"
+checksum = "820083d430c52864bf834423fc988cbcf61685d6f9d22a765a64e3f6cfe3521c"
 dependencies = [
  "cfg-if",
  "cpufeatures 0.3.1",
@@ -5944,9 +5925,9 @@ dependencies = [
 
 [[package]]
 name = "taffy"
-version = "0.16.0"
+version = "0.16.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "cae92eb1b204bfd239b5c463e1bd2c3ce4913d2d3abfb5c64f5cfee9d65e5c68"
+checksum = "0540afe6467b1fe9ac55f748212d517f3ae349e77c00aaafb3e57095576c2c8b"
 dependencies = [
  "serde",
  "slotmap",
