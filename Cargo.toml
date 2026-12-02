@@ -87,9 +87,10 @@ notify = "8"
 thiserror = "2"
 url = "2"
 
-# The nshm `app/src/pages/settings.rs` uses asks for `nsh-core` from crates.io
-# while the app takes nsh's crates from Git: this sends its requirement to the
-# same checkout, so the app and the nshm build on one `nsh-core`. `make update`
-# moves this `rev` with the rest. (`nsh`'s own workspace patches the same way.)
+# The system controls nshm asks for NSH crates from crates.io. Use the same
+# checkout for the app, the controls and their mobile backends. `make update`
+# moves these revisions with the rest.
 [patch.crates-io]
 nsh-core = { git = "https://github.com/longbridge/nsh", rev = "ea517c992b1f117b5d03b8f52e3dee1c83cf11b3" }
+nsh-platform-android = { git = "https://github.com/longbridge/nsh", rev = "ea517c992b1f117b5d03b8f52e3dee1c83cf11b3" }
+nsh-platform-ios = { git = "https://github.com/longbridge/nsh", rev = "ea517c992b1f117b5d03b8f52e3dee1c83cf11b3" }

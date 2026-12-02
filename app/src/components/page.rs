@@ -4,7 +4,7 @@
 use nsh_base::{nav_page, theme, toolbar};
 use nsh_core::{
     GlassEffect,
-    element::{AnyElement, Screen},
+    element::{AnyElement, NavPage},
     platform::{Idiom, Os},
     prelude::*,
 };
@@ -64,7 +64,7 @@ fn body(content: impl IntoElement) -> View {
 /// follows the system's appearance (`nsh.json`'s `"appearance"`): the page
 /// colors its header, and its title with it. iOS's bars follow the
 /// appearance themselves.
-fn phone_page(title: SharedString, back: impl Fn() + 'static) -> Screen {
+fn phone_page(title: SharedString, back: impl Fn() + 'static) -> NavPage {
     let page = nav_page().title(title).on_dismiss(back);
     match os() == Os::Android {
         true => page.header_style_with(|s| {

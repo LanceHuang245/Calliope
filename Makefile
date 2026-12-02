@@ -17,7 +17,7 @@ NSH ?= $(if $(shell command -v nsh.exe 2>/dev/null),nsh.exe,nsh)
 # `nsh --version`, resolved to the full hash on GitHub): CI installs the
 # same nightly, so its runners and the crates agree.
 update:
-	$(NSH) update nightly
+	$(NSH) upgrade nightly
 	@short=$$($(NSH) --version | sed -E 's/.*\(([0-9a-f]+) nightly.*/\1/'); \
 	sha=$$(curl -fsSL "https://api.github.com/repos/longbridge/nsh/commits/$$short" \
 		| awk -F'"' '/"sha"/ && !found { print $$4; found = 1 }'); \

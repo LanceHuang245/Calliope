@@ -6,6 +6,7 @@ edition.workspace = true
 publish.workspace = true
 
 [dependencies]
+nsh-system-controls = "0.2.0"
 calliope-core.workspace = true
 calliope-sync.workspace = true
 # Harper checks a note's grammar (src/store/grammar), on every platform.
@@ -19,7 +20,6 @@ nsh-base.workspace = true
 nsh-core.workspace = true
 # The system's own segmented control and switch on iOS, an nshm (`nsh add`):
 # UIKit's look there; the elements take no room where a platform has none.
-nsh-system-controls = "0.1.0"
 pulldown-cmark = { version = "0.13", default-features = false }
 serde_json.workspace = true
 usvg.workspace = true
